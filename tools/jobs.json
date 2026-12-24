@@ -1,0 +1,89 @@
+{
+  "living": {
+    "scene": "living"
+  },
+  "dining": {
+    "scene": "dining"
+  },
+  "bedroom": {
+    "scene": "bedroom"
+  },
+  "kitchen": {
+    "scene": "kitchen"
+  },
+  "study": {
+    "scene": "study"
+  },
+  "verandah": {
+    "scene": "verandah",
+    "state": {
+      "accent": "#d0a03c",
+      "floor": "makrana",
+      "rug": "kilim"
+    },
+    "light": "golden"
+  },
+  "mood-turmeric": {
+    "scene": "living",
+    "state": {
+      "wall": "#faf5ea",
+      "accent": "#d79a2b",
+      "finish": "buta",
+      "floor": "terracotta",
+      "uphol": "#1f6664",
+      "wood": "#c08a52",
+      "metal": "#c99a45",
+      "curtain": "#f1e4cd",
+      "rug": "kilim"
+    }
+  },
+  "mood-peacock": {
+    "scene": "living",
+    "state": {
+      "wall": "#8f9c74",
+      "accent": "#1f6664",
+      "finish": "trellis",
+      "floor": "chequer",
+      "uphol": "#d79a2b",
+      "wood": "#573c2b",
+      "metal": "#c99a45",
+      "curtain": "#f1e4cd",
+      "rug": "medallion"
+    }
+  },
+  "mood-indigo": {
+    "scene": "living",
+    "state": {
+      "wall": "#f1e4cd",
+      "accent": "#33456e",
+      "finish": "leheriya",
+      "floor": "herringbone",
+      "uphol": "#33456e",
+      "wood": "#c08a52",
+      "metal": "#c4754c",
+      "curtain": "#faf5ea",
+      "rug": "dhurrie"
+    }
+  },
+  "mood-jamun": {
+    "scene": "living",
+    "state": {
+      "wall": "#d08f7c",
+      "accent": "#5b3048",
+      "finish": "fluted",
+      "floor": "udaipur",
+      "uphol": "#c4607a",
+      "wood": "#573c2b",
+      "metal": "#c99a45",
+      "curtain": "#d9b48a",
+      "rug": "medallion"
+    }
+  },
+  "swing": {
+    "scene": "living",
+    "state": {
+      "piece": 1
+    },
+    "light": "golden"
+  }
+}

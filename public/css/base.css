@@ -1,0 +1,20 @@
+@font-face{font-family:"Gilda Display";src:url(/vendor/fonts/gilda-display/files/gilda-display-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Figtree";src:url(/vendor/fonts-variable/figtree/files/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--cream:#fdf5e4;--cream-2:#f6e8cd;--ink:#38201a;--ink-2:#6b4a3d;--rose:#c98b74;--rose-deep:#a4513d;--brass:#c48a1c;--brass-ink:#8a5a08;--peacock:#1f5654;--line:rgba(56,32,26,.18);--display:"Gilda Display","Times New Roman",serif;--body:"Figtree",system-ui,sans-serif;--gut:max(5vw,20px);--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
+img,canvas,svg{display:block;max-width:100%}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-60px;background:var(--ink);color:var(--cream);padding:10px 16px;z-index:100}.skip:focus{top:12px}
+.brand{text-decoration:none;font:400 23px/1 var(--display);letter-spacing:.01em;white-space:nowrap}.brand b{font-weight:400;color:var(--brass-ink)}
+.brand small{display:block;font:500 13px/1 var(--body);letter-spacing:0;color:var(--ink-2);margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--brass);background:transparent;text-decoration:none;font-weight:600;font-size:15px;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--ease);white-space:nowrap}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);border-radius:50% 50% 0 0/100% 100% 0 0;transform:translateY(102%);transition:transform .55s var(--ease),border-radius .55s var(--ease)}
+.btn:hover{color:var(--cream)}.btn:hover::before{transform:none;border-radius:0}
+.btn.solid{background:var(--ink);color:var(--cream);border-color:var(--ink)}.btn.solid::before{background:var(--rose-deep)}
+.btn svg{width:18px;height:18px;transition:transform .4s var(--ease)}.btn:hover svg{transform:translateX(4px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

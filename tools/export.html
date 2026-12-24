@@ -1,0 +1,15 @@
+<!doctype html><script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three-addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { makeMaterials, applyState, buildRoom, buildVerandah, stateFor, VIEWS } from '/js/room/rooms.js';
+window.exportScene = async (id, over = {}) => {
+  const mats = makeMaterials(), s = stateFor(id, over); applyState(mats, s);
+  if (id === 'verandah') mats.wall.color.set('#f1e4cd');
+  const root = id === 'verandah' ? buildVerandah(mats) : buildRoom(id, s, mats, { front: true });
+  const buf = await new GLTFExporter().parseAsync(root, { binary: true, onlyVisible: true, maxTextureSize: 1024 });
+  let out = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 32768) out += String.fromCharCode(...b.subarray(i, i + 32768));
+  return { glb: btoa(out), lights: s.lamps ? root.userData.lights : [], view: VIEWS[id], light: s.light, dim: root.userData.dim };
+};
+window.ready = true;
+</script>
