@@ -22,7 +22,7 @@ MATERIALS.forEach(([id, name, text], i) => {
 });
 
 const NS = 'http://www.w3.org/2000/svg', el = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; return e; };
-[['kitchen', 'Kitchen', 0, 21, 230, 209, '6.4 × 5.8 m', 158], ['dining', 'Dining', 230, 7, 223, 223, '6.2 × 6.2 m', 150], ['living', 'Living', 453, 0, 245, 230, '6.8 × 6.4 m', 150], ['bedroom', 'Bedroom', 0, 360, 223, 223, '6.2 × 6.2 m', 440], ['study', 'Reading', 489, 360, 209, 209, '5.8 × 5.8 m', 522]].forEach(([id, n, x, y, w, h, d, ty]) => {
+[['kitchen', 'Kitchen', 0, 21, 230, 209, '6.4 × 5.8 m', 158], ['dining', 'Dining', 230, 7, 223, 223, '6.2 × 6.2 m', 150], ['living', 'Living', 453, 0, 245, 230, '6.8 × 6.4 m', 156], ['bedroom', 'Bedroom', 0, 360, 223, 223, '6.2 × 6.2 m', 440], ['study', 'Reading', 489, 360, 209, 209, '5.8 × 5.8 m', 522]].forEach(([id, n, x, y, w, h, d, ty]) => {
   const a = el('a', { href: '/studio?room=' + id, 'aria-label': n + ', open in the studio' }); a.append(el('rect', { class: 'hit', x, y, width: w, height: h }), el('text', { x: x + w / 2, y: ty }, n), el('text', { class: 'dim', x: x + w / 2, y: ty + 20 }, d)); $('#labels').append(a);
 });
 $('#labels').append(el('text', { x: 338, y: 325 }, 'Verandah'), el('text', { x: 355, y: 476, style: 'font-size:18px' }, 'Garden'));
@@ -59,8 +59,15 @@ function motion() {
   const load = i => new Promise(res => { const im = new Image(); im.onload = () => { frames[i] = im; if (Math.abs(i - cur) < 9) drawn = -1; res(); }; im.onerror = res; im.src = `/seq/${String(i).padStart(3, '0')}.webp`; });
   const near = (i, dir) => { for (let k = i; k >= 0 && k < TOTAL; k += dir) if (frames[k]) return k; return -1; };
   const fit = () => { const d = Math.min(devicePixelRatio, 1.5); cv.width = innerWidth * d; cv.height = $('.walk .pin').clientHeight * d; drawn = -1; };
-  const paint = im => { const s = Math.max(cv.width / im.width, cv.height / im.height), w = im.width * s, h = im.height * s; g.drawImage(im, (cv.width - w) * (small ? 0.62 : 0.5), (cv.height - h) / 2, w, h); };
-  const draw = () => { if (Math.abs(cur - drawn) < 0.004) return; const a = near(Math.floor(cur), -1), b = near(Math.ceil(cur), 1); if (a < 0) return; drawn = cur; g.globalAlpha = 1; paint(frames[a]); if (b > a) { g.globalAlpha = (cur - a) / (b - a); paint(frames[b]); } };
+  const paint = im => { const s = Math.max(cv.width / im.width, cv.height / im.height), w = im.width * s, h = im.height * s; g.drawImage(im, (cv.width - w) * (small ? 0.62 - 0.12 * Math.min(1, shown / 40) : 0.5), (cv.height - h) / 2, w, h); };
+  // blend neighbouring frames while moving, then settle on a single crisp frame
+  let shown = 0, last = 0;
+  const draw = () => {
+    const still = Math.abs(cur - last) < 0.03; last = cur; shown += ((still ? Math.round(cur / step) * step : cur) - shown) * 0.3; if (still && Math.abs(shown - Math.round(shown)) < 0.02) shown = Math.round(shown);
+    if (Math.abs(shown - drawn) < 0.004) return;
+    const a = near(Math.min(TOTAL - 1, Math.floor(shown)), -1), b = near(Math.min(TOTAL - 1, Math.ceil(shown)), 1); if (a < 0) return;
+    drawn = shown; g.globalAlpha = 1; paint(frames[a]); if (b > a && b - a <= step) { g.globalAlpha = (shown - a) / (b - a); paint(frames[b]); g.globalAlpha = 1; }
+  };
   fit(); addEventListener('resize', fit); gsap.ticker.add(draw);
 
   const order = []; for (const s of [8, 4, 2, 1]) if (s >= step) for (let i = 0; i < TOTAL; i += s) if (!order.includes(i)) order.push(i); if (!order.includes(TOTAL - 1)) order.push(TOTAL - 1);

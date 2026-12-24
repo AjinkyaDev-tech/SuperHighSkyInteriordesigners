@@ -1,7 +1,7 @@
 @font-face{font-family:"Gilda Display";src:url(/vendor/fonts/gilda-display/files/gilda-display-latin-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Figtree";src:url(/vendor/fonts-variable/figtree/files/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{color-scheme:light;--cream:#fdf5e4;--cream-2:#f6e8cd;--ink:#38201a;--ink-2:#6b4a3d;--rose:#c98b74;--rose-deep:#a4513d;--brass:#c48a1c;--brass-ink:#8a5a08;--peacock:#1f5654;--line:rgba(56,32,26,.18);--display:"Gilda Display","Times New Roman",serif;--body:"Figtree",system-ui,sans-serif;--gut:max(5vw,20px);--ease:cubic-bezier(.2,.7,.1,1)}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
 h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
