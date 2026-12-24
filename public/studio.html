@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Room studio | SuperHighSky Interior Designers</title>
+<meta name="description" content="Switch rooms, repaint walls, change floors, fabrics and furniture, and see it all in 3D.">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/base.css"><link rel="stylesheet" href="/css/studio.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/three.module.js","three/addons/":"/vendor/three-addons/"}}</script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/" aria-label="SuperHighSky Interior Designers, home">SuperHigh<b>Sky</b></a>
+  <div class="tabs" id="rooms" role="group" aria-label="Rooms"></div>
+  <div class="acts"><button id="undo" class="ic" type="button" aria-label="Undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -3)"/></svg></button><button id="redo" class="ic" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)"><svg viewBox="0 0 24 24"><path d="m15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12" transform="translate(0 -3)"/></svg></button><a class="btn solid" id="book" href="/#consult">Book this design</a></div>
+</header>
+<main class="stage">
+  <h1 class="sr">Room studio</h1>
+  <canvas id="gl" tabindex="0" aria-label="3D view of the room. Drag to look around, arrow keys to turn, click a surface to change it."></canvas>
+  <div class="title" id="title" aria-live="polite"><strong></strong><span></span></div>
+  <div class="tip" id="tip">Drag to look around. Tap a wall, floor or seat to change it.</div>
+  <div class="tools"><button type="button" id="compare" aria-pressed="false">Compare with original</button><button type="button" id="save">Save design</button><button type="button" id="share">Copy link</button><button type="button" id="photo">Download picture</button><button type="button" id="reset">Start over</button></div>
+  <div class="wipe" id="wipe"><div></div><p>Setting the room</p></div>
+  <div class="toast" id="toast" role="status"></div>
+</main>
+<aside class="side" aria-label="Design options"><div class="cats" id="cats" role="tablist" aria-label="What to change"></div><div class="opts" id="opts" role="tabpanel" tabindex="-1"></div></aside>
+<noscript><p style="padding:120px 24px">The room studio needs JavaScript to draw the room in 3D.</p></noscript>
+<script type="module" src="/js/studio.js"></script>
+</body>
+</html>
